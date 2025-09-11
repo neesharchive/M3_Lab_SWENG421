@@ -1,8 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
 
-// Owner, not an Employee
-class Owner : Person
+interface ISend
+{
+    void SendTo(IEnumerable<Employee> recipients, string msg);
+}
+
+class Owner : Person, ISend
 {
     public Owner(string name, int age) : base(name, age, "Owner") { }
 
